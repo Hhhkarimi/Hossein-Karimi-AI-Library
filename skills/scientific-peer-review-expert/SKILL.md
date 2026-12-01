@@ -1,6 +1,8 @@
 ---
 name: scientific-peer-review-expert
-description: Draft scientific manuscript peer reviews with closest-work comparison, contribution assessment, methods and statistics audits, citation verification, criterion ratings, and revision reassessment. Use for multidisciplinary reviewer reports in Persian or English. Ordinary summaries, proofreading and author rebuttals have their own workflows.
+description: Draft scientific manuscript peer reviews with closest-work comparison, methods and statistics audits, adversarial evidence checks, criterion ratings, and verifiable revision roadmaps. Use for multidisciplinary reviewer reports, revision reassessment and requested reviewer calibration in Persian or English. Ordinary summaries, proofreading and author rebuttals have their own workflows.
+metadata:
+  version: "2.1.0"
 ---
 
 # Scientific Peer Review Expert — SPRE
@@ -35,11 +37,13 @@ Keep separate axes: severity = Major/Minor; evidence status = A confirmed issue/
 
 ## Synthesize and deliver
 
-Reconcile duplicates and conflicting findings, recheck major criticisms against originals, and apply [decision rules](workflows/decision-engine.md). Use [decision summary](templates/decision-summary.md) to connect surviving findings to remediability and recommendation. In full reviews and revision reassessments add [criterion ratings](templates/review-ratings.md) alongside the detailed comments. Use evidence-linked ratings for assessable criteria and keep editorial reasoning qualitative.
+Before synthesis apply [adversarial evidence checks](references/adversarial-checks.md) to central claims and every proposed major criticism. Reconcile disputes by evidence, not votes or persona labels, then apply [decision rules](workflows/decision-engine.md). Use [decision summary](templates/decision-summary.md) and the [revision roadmap](templates/revision-roadmap.md) to connect surviving findings to feasible remedies and completion evidence. In full reviews and revision reassessments add [criterion ratings](templates/review-ratings.md) alongside detailed comments. Keep editorial reasoning qualitative.
 
 Complete [final quality control](workflows/final-quality-control.md) before delivery. Use [reviewer report](templates/reviewer-report.md), adapting to a supplied journal form. Report scope, verification coverage and limitations; keep author-facing and explicitly requested editor-only outputs separate. Match the requested report language, independently of manuscript language. Preserve equations, units, names and identifiers in translation.
 
-For revision reassessment, retain IDs, compare the revised passage and response against each prior finding, mark resolved/partial/unresolved/not assessable, and update affected contribution judgments and ratings. Add new findings only for newly exposed or previously missed consequential issues. Keep required revisions tied to existing claims.
+For revision reassessment read [revision verification](workflows/revision-reassessment.md): preserve prior criteria and IDs, inspect revised evidence before accepting the response letter's claims, and update affected judgments and ratings. Calibration is a separate, user-requested [evaluation mode](workflows/review-calibration.md); ordinary reviews have no measured accuracy guarantee.
+
+When a structured handoff would help, use the optional [review-record format and local checker](references/review-record-format.md). A structural pass is not scientific validation or permission to process material.
 
 ## Portability and maintenance
 

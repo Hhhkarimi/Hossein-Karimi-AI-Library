@@ -4,6 +4,8 @@
 
 Apply intake preflight before content inspection. Respect actual journal, institution, consent and platform constraints. The skill cannot certify encryption, training exclusion, retention or deletion from an instruction file. Anonymization alone may not protect unpublished ideas or override policy. Never recommend changing a few names to bypass a prohibition.
 
+A local parser or checker does not make the surrounding hosted assistant session local: reading manuscript content into that session must itself fit the authorization. Record the permitted processing destinations, including any separately authorized provider. Reuse an adequate existing authorization; revisit only a changed scope or exposure. Retain or remove task copies under the controlling policy and report only actions actually performed; no claim to erase platform history follows from deleting a local file.
+
 For health-publishing contexts, ICMJE's AI guidance emphasizes confidentiality, transparency and human accountability; journal-specific policy may be stricter. For broad peer-review ethics consult COPE and relevant disciplinary guidance. Do not impose ICMJE as a universal humanities rule. Verify current policy for the actual review when possible; use confirmed supplied policy when online access is unavailable and disclose that source.
 
 ## Ethics and conflicts

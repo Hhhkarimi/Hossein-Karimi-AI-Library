@@ -12,6 +12,10 @@ BUNDLES = {
         "workflows/evidence-verification.md",
         "workflows/decision-engine.md",
         "workflows/final-quality-control.md",
+        "references/adversarial-checks.md",
+        "workflows/revision-reassessment.md",
+        "workflows/review-calibration.md",
+        "references/review-record-format.md",
     ],
     "SPRE-methods.md": [
         "references/scientific-review-principles.md",
@@ -32,6 +36,7 @@ BUNDLES = {
         "templates/decision-summary.md",
         "templates/reviewer-report.md",
         "templates/review-ratings.md",
+        "templates/revision-roadmap.md",
     ],
 }
 

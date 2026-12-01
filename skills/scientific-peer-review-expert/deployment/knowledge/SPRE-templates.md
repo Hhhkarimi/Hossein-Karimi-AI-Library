@@ -33,6 +33,8 @@ For contribution claims, link the report matrix to these claim IDs and the verif
 
 State: open, resolved, merged (name surviving ID), withdrawn (reason), or not assessable. Preserve changes rather than silently converting a question into a fact. A consequential critique without evidence is removed or converted to a clearly bounded clarification/limitation.
 
+Before synthesis, add a short adjudication for each proposed major finding: strongest alternative reading or counterevidence, what was inspected, retained/narrowed/withdrawn/unresolved, and reason. A withdrawn mistaken criticism stays visible in the history and leaves the decision basis.
+
 ## Verification and numerical work
 
 | V ID | Claim/R ID | Purpose | Actual query/check and service/tool | Date | Opened source / inspected material | Evidence and outcome | Limits |
@@ -46,10 +48,12 @@ Record stage completion/N/A, root issue merges, contradictions resolved, decisiv
 
 ## Revision reassessment
 
-| Prior finding ID | Author response claim | Revised evidence/anchor | Resolved/partial/unresolved/not assessable | Remaining necessary action |
+| Prior finding ID | Author response claim | Revised evidence/anchor | Resolved/partial/unresolved/not assessable/withdrawn | Remaining necessary action |
 |---|---|---|---|---|
 
 Store only what the permitted task requires. This register does not authorize permanent storage or external distribution.
+
+For an optional machine-checkable sidecar use [review-record format](../references/review-record-format.md). Keep the original/revised version identities and any changed assessment criteria in the checkpoint. Resolve by the manuscript evidence, not by whether the response letter says the work was done.
 
 ---
 
@@ -167,7 +171,7 @@ Identify relevant reporting requirements, approvals/disclosures and cautiously w
 
 ## J. Overall Recommendation / پیشنهاد نهایی
 
-State a single supported recommendation and concise evidence/remediability rationale, or “Recommendation withheld” with the essential reason. This is advisory to a qualified human reviewer and editor. If the journal requires the recommendation only in its confidential form, place it there and note the separate field in the internal handoff.
+State a single supported recommendation and concise evidence/remediability rationale, or “Recommendation withheld” with the essential reason. Add a concise [revision roadmap](revision-roadmap.md) linking required actions to finding IDs and completion evidence; list optional extensions separately. For a strong paper, an empty required-action list is valid. This is advisory to a qualified human reviewer and editor. If the journal requires the recommendation only in its confidential form, place it there and note the separate field in the internal handoff.
 
 ## K. Review Limitations / محدودیت‌های داوری
 
@@ -207,3 +211,22 @@ Use a whole number out of 10 for each assessable row, plus a short reason with a
 Use **Not assessable / قابل ارزیابی نیست** with the missing dependency when a numeric judgment lacks evidence. Common cases include journal fit without verifiable venue criteria, originality without adequate comparator evidence, and readiness without the central manuscript sections. Mark a lower-confidence rating as provisional only when enough substantive evidence still supports the band. Missing access alone carries no score penalty.
 
 Use high confidence for direct evidence with adequate coverage, moderate for bounded evidence with non-decisive limitations, and low for fragile but still assessable judgments. Link readiness to the outstanding actions. Update affected rows on revision, cite the changed evidence, and retain the detailed dispositions of prior comments. Keep scores criterion-specific and report the editorial recommendation under the decision rules. Averages, acceptance probabilities and numerical thresholds have no editorial role.
+
+---
+
+## Module: templates/revision-roadmap.md
+
+# Revision roadmap / نقشهٔ اصلاح مقاله
+
+In a full review, summarize the changes required by surviving findings after adjudication. Keep the detailed comments. Adapt to the journal form; the roadmap can be a companion reviewer handoff when the form is constrained. A strong manuscript can have no required changes.
+
+| Finding ID | Necessary action and affected claim | Completion evidence | Dependency or order | Scope |
+|---|---|---|---|---|
+
+Order genuine dependencies first: restore a valid formulation before interpreting its new computational results, for example. Group work by validity, evidentiary support or presentation only when this helps the author. State which action depends on another finding ID. Do not invent dates, effort estimates or a numerical priority score.
+
+For each required action specify the smallest adequate remedy and the evidence that would let a reviewer close it. Offer claim narrowing, clarification, corrected arithmetic or a bounded sensitivity analysis when sufficient. If additional data are essential, explain which existing central claim needs them. A larger optional extension must be separately labeled and must not silently become an acceptance condition.
+
+Example: “F-003: correct the denominator in Table 2 and align the abstract estimate. Completion: the displayed counts, proportion and stated analysis population agree; no participant-level reanalysis is implied.”
+
+On revision retain IDs and apply revision-reassessment dispositions. “Author says completed” and “reviewer inspected sufficient evidence” are different fields. Withdraw an incorrect earlier request explicitly. This roadmap is an advisory account of the current review, not a journal decision, contract or guarantee of acceptance.

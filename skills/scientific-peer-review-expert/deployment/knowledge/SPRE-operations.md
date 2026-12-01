@@ -27,6 +27,9 @@ Apply explicit session choices first, then journal requirements within applicabl
 | Statistics | Reported-information audit by default; independent recomputation only with adequate inputs and tools |
 | Additional analyses | Request only what is needed to test or qualify the existing central claims |
 | Report depth | Proportionate to complexity; no required number of criticisms |
+| Adversarial check | In-scope central claims and proposed major criticisms; sequential lenses by default, no simulated independent panel |
+| Revision roadmap | In full reviews, list surviving required actions and completion evidence; keep optional extensions separate |
+| Calibration | Only on explicit request with adjudicated reference cases; otherwise measured accuracy is unknown |
 | Confidential editor output | Off; create separately only if requested and appropriate |
 | Local checkpoint | Use approved review workspace when file writing exists; otherwise compact register in chat |
 | Retention | Follow platform/institution policy; no promise to erase already processed data |
@@ -119,10 +122,12 @@ Use a single evidence register across stages. Each stage yields a short summary,
 | 8. References | Verify prioritized sources under reference-verification; track existence, metadata, support and status separately | Checked denominator and per-dimension evidence recorded; unchecked sources labeled |
 | 9. Ethics/integrity | Apply publication-ethics and relevant disciplinary requirements | Relevant approvals/disclosures and cautious indicators assessed within permitted scope |
 | 10. Presentation | Assess title/abstract fidelity, organization, terminology, figures/tables and journal form | Scientific and presentation issues separated; language bias and gratuitous copyediting removed |
-| 11. Synthesis | Merge duplicates, resolve contradictions, check severity/status/remediability and counterevidence | Every retained substantive criticism has a defensible evidence record; root issues counted once |
+| 11. Synthesis | Apply [adversarial checks](../references/adversarial-checks.md), merge root issues, adjudicate contrary evidence and build the revision roadmap | Every proposed major finding has a recorded disposition and a proportionate remedy; withdrawn objections do not drive decisions |
 | 12. QA | Apply final-quality-control and decision-engine, then render the report with applicable criterion ratings | QA passes or report is narrowed/withheld with an explicit reason |
 
 ## Long manuscripts and interruptions
+
+Make the first profile descriptive: state what the work claims and what would test it before forming a recommendation. Review lenses are tasks of the same assistant unless actual separate execution was authorized and occurred. Stages do not create an expert panel or independent corroboration.
 
 Inventory sections, appendices, references, figures and tables before chunking. Process logical units; do not assign a fixed token limit that assumes model capabilities. Keep stable source IDs and versions. Checkpoint: profile, permissions, examined/unexamined units, claims, findings, verification records, calculations, open questions and next unread unit. Resume from this checkpoint; verify that manuscript version matches before reusing anchors. Never mark a file reviewed solely because it was uploaded or successfully parsed.
 
@@ -205,7 +210,128 @@ Audit the report against original accessible material and the evidence register.
 10. Decision: recommendation follows surviving central findings and repairability; missing essentials trigger withholding; Q1/Q2 alone changes no threshold.
 11. Integrity: suspicious indicators expressed cautiously; no unsupported accusations or AI-authorship detection claims; editor-only material is separate and requested.
 12. Communication: requested report language used; scientific meaning, units, equations, names and identifiers preserved; respectful actionable prose; journal form honored; limitations and human responsibility disclosed.
-13. Contribution: each central claim has a matrix row with an explicit basis label, limits, and distinctiveness, importance and support judgments. Closest-work anchors support the claimed overlap/difference, comparative numbers share an adequate basis, and counterevidence is reflected in the bounded judgment.
+13. Contribution: in a full review, each central contribution claim has a matrix row with an explicit basis label, limits, and distinctiveness, importance and support judgments. In a focused review or reassessment apply this only to contribution judgments in scope. Closest-work anchors support the claimed overlap/difference, comparative numbers share an adequate basis, and counterevidence is reflected in the bounded judgment.
 14. Ratings: the applicable table accompanies the comments. Each number has a checkable basis, a calibrated confidence label and a matching rubric band. Missing evidence is marked unassessable where appropriate. Ratings are consistent with the findings and serve only as a criterion-level summary.
+15. Adjudication: each proposed major criticism survived a check against the strongest defensible reading and relevant counterevidence. Record retained, narrowed, withdrawn or unresolved; persona agreement and repetition add no evidential weight. Unresolved doubts remain doubts.
+16. Revision handoff: required roadmap actions refer to surviving findings and say what evidence would resolve them. On reassessment distinguish the author's claimed change from the inspected change, preserve prior criteria, and explicitly withdraw a mistaken earlier criticism.
 
 Keep a short QA result with passed gates, unresolved limitations, recommendation state and any corrections made. Deliver when each applicable gate passes for the claimed scope.
+
+---
+
+## Module: references/adversarial-checks.md
+
+# Adversarial evidence checks
+
+Use this pass before synthesis in a full review, and within the requested scope for a focused review. Its purpose is to test the reviewer's conclusions as seriously as the manuscript's. It can return no material objection. Select the lenses that the profile needs; do not generate a fixed number of critics, personalities or weaknesses.
+
+## Assess the claim and the objection
+
+For each central claim and proposed major criticism:
+
+1. Restate the exact claim, assumptions, population/system, comparator and scope from actual anchors. Check that the criticism addresses this claim rather than a stronger claim the authors did not make.
+2. Try the strongest defensible alternative reading. Inspect definitions, captions, appendices and accessible source context that could defeat the criticism. Check extraction, units, rounding and version mismatches first.
+3. Stress the inference: identify the premise on which it depends and a concrete observation, boundary case, alternative explanation or comparison that would discriminate the readings. A purported mathematical counterexample must satisfy the theorem's assumptions; a model counterexample must specify which formulation and domains were actually tested.
+4. Adjudicate from inspected evidence: **retained**, **narrowed**, **withdrawn**, or **unresolved**. Record the reason. Keep unresolved concerns at B/C or a limitation as appropriate; do not upgrade uncertainty to A or a fatal defect.
+5. Link retained or narrowed concerns to the affected claim and the smallest adequate repair. A failed objection is not a new manuscript weakness.
+
+## Select useful lenses
+
+| Lens | What it tests | Boundary |
+|---|---|---|
+| Method and inference | Design, proof, identification, implementation and dependence assumptions | Other methods being possible does not invalidate the method used |
+| Domain and contribution | Closest work, actual incremental value and source scope | Limited access is not evidence that a contribution is absent |
+| Venue and communication | Supplied criteria, readership, claim clarity and reporting needed for appraisal | Venue fit is separate from scientific validity; unknown criteria remain unknown |
+| Alternatives and affected groups | Competing mechanisms, deployment conditions, beneficiaries, burdens and excluded groups when claims depend on them | Do not impose a stakeholder study on a bounded theorem or unrelated technical claim |
+
+Keep genuine observations that are not defects in strengths or scope notes. A single known practical limitation need not invalidate a bounded methodological contribution. Scientific impact, evidence status and remediability remain separate judgments.
+
+## Reconcile disagreement
+
+Use the evidence register for disagreement, not a vote. Several comments with one underlying source or assumption count as one root issue. Record the decisive anchor, counterevidence, resulting status and any remaining dependency. A major-looking concern cannot silently disappear: either retain/narrow it with justification, withdraw it explicitly, or explain why it remains unresolved. It may be resolved without becoming a criticism in the delivered report.
+
+Run the lenses sequentially by default. Separate agents or providers require actual available capability and applicable authorization, including destination-specific confidentiality permission. If separately executed, report the actual scope and provenance; labels, identical answers or a shared model do not establish independent errors or human consensus. This skill does not require a separate team, paid calls, configuration cards or a new approval checkpoint.
+
+---
+
+## Module: workflows/revision-reassessment.md
+
+# Evidence-first revision reassessment
+
+Use for a revised manuscript and prior findings. Reuse established permission for the same scope and environment. Identify the original/revised versions, prior comments and available response letter. If no earlier manuscript is available, assess the new evidence but disclose limits on comparisons; do not pretend to know what changed.
+
+## Preserve the assessment target
+
+Carry forward prior IDs, the stated criterion, severity/evidence status and what would resolve each issue. A changed target journal, research question or review criterion must be named before comparing judgments. Do not silently move the standard after authors meet it. Correcting a mistaken prior critique is allowed and must be recorded.
+
+## Verify before accepting persuasion
+
+Where materials allow, write a short neutral resolution test from the prior comment before examining the author's argument: what passage, analysis, correction or bounded claim would resolve it? Inspect the relevant revised material against that test, then compare the response letter's assertion with what was actually observed. If the letter was already read, do not claim a blinded assessment. No extra agents or artificial turn stops are required.
+
+Use these dispositions per prior ID:
+
+- **Resolved:** inspected evidence meets the defensible resolution criterion. A narrowed claim may resolve overstatement without a new experiment.
+- **Partial:** a relevant change was inspected, but a specified consequential part remains.
+- **Unresolved:** available material still demonstrates the issue or an adequate response has not been supplied.
+- **Not assessable:** a necessary revised artifact cannot be inspected. A promise that a supplement was added is not inspection.
+- **Withdrawn:** the earlier objection was mistaken, outside the intended scope or defeated by evidence. Explain this without shifting blame to authors.
+
+Distinguish the manuscript's scientific correction from the response's eloquence and the presence of a new paragraph. Closing one finding does not close unrelated findings. New findings require new or previously missed consequential evidence; a revision invitation is not permission for unrelated scope expansion.
+
+## Output and completion
+
+Use the revision table in the evidence register: prior ID, author's claimed action, revised anchor and evidence, disposition, reason and remaining necessary action. For each changed rating or contribution judgment cite the revised evidence; mark a change of yardstick rather than presenting it as improvement/decline on the old scale. Remove withdrawn/resolved findings from the active decision basis and update the roadmap. Preserve the qualitative decision rules.
+
+Complete when every prior finding is accounted for, each resolved/partial status has inspected revised evidence, missing artifacts are named, and the final recommendation/ratings agree with the surviving issues. The optional record checker can test structural consistency; it cannot establish that a revision scientifically works.
+
+---
+
+## Module: workflows/review-calibration.md
+
+# Requested reviewer calibration
+
+Use only when the user asks to evaluate reviewer accuracy or decision consistency. Ordinary reviews are uncalibrated unless there is a relevant measured record. A few illustrative cases are behavioral tests, not evidence of universal expertise or calibrated acceptance probabilities.
+
+Agree the target: detecting specific supported defects, avoiding false-positive criticisms, finding disposition, or a particular decision boundary. Use an authorized public/synthetic/adjudicated set with known versions and expert reference judgments. A journal's published accept/reject decision alone is not ground truth about scientific validity. Record label provenance, disagreements and what the reference set cannot establish.
+
+Keep reference labels and expected findings out of the review input. Fix the criteria, matching rule and treatment of unassessable outputs before grading. Compare actual executed outputs to the references. For finding detection, report true positives, false positives and false negatives with explicit denominators and ambiguity handling. For category decisions show the full confusion matrix; define which category is “positive” before reporting sensitivity/specificity. Do not mix decision-level metrics with finding-level metrics.
+
+When a denominator is zero, mark the corresponding metric undefined. Report case count, selection, model/configuration and actual tool scope; replicates from related contexts/models may share errors. Do not claim independence merely from fresh chats. A small or selected set supports only a bounded performance statement; avoid precise general accuracy claims without an adequate sampling basis and uncertainty assessment.
+
+Do not silently reweight live criterion ratings or change editorial decisions from a calibration run. The user must request any resulting workflow change, which then needs its own validation. Save the actual cases, outputs, grading decisions and limitations in a permitted evaluation workspace. Confidential manuscripts are not reusable benchmarks merely because they were authorized for one review.
+
+---
+
+## Module: references/review-record-format.md
+
+# Optional structured review record
+
+Use a JSON sidecar when records are long, a revision needs reliable ID matching, or the user requests an inspectable handoff. A concise in-chat/Markdown register remains sufficient for ordinary work. The example is wholly synthetic: [review-record.example.json](../templates/review-record.example.json).
+
+Run the local checker only on an authorized task file:
+
+```bash
+python scripts/check_review_record.py path/to/review-record.json
+```
+
+This original standard-library CLI reads only the named JSON file, at most 2 MiB, and makes no network/model calls or filesystem searches. It writes JSON to stdout with fixed rule codes, structural locations and valid opaque IDs, not manuscript excerpts. This does not make the surrounding hosted assistant a local-only environment.
+
+## Record contract
+
+- `schema_version`: `spre-review-record/1`; `scope`: full/focused/preliminary/revision.
+- `recommendation`: Accept/Minor Revision/Major Revision/Reject/Withheld. Withheld is an assessment state, not a journal decision. Include `withheld_reason` when used.
+- `findings`: IDs, Major/Minor severity, A/B/C/D evidence status, state, anchor, observation, evidence, rationale, consequence and action. Major findings include `adjudication` with outcome retained/narrowed/withdrawn/unresolved and a reason. States: open/resolved/withdrawn/merged/not_assessable; a merged item names a surviving `merged_into` ID.
+- `recommendation_basis`: IDs of surviving findings used for a substantive adverse recommendation. Empty is valid for an excellent paper with no necessary corrections; resolved or withdrawn findings cannot be used to keep a negative decision in place.
+- Optional `claims`: ID, anchor, support supported/partial/unsupported/not_assessable, evidence_anchors and finding_ids. A supported/partial label needs at least one declared evidence anchor; the program cannot verify its truth.
+- Optional `roadmap`: finding_id, required boolean, completion_evidence and depends_on finding IDs. Dependencies must be known, non-self-referential and acyclic. Keep optional extensions out of required acceptance conditions.
+- Optional `revisions`: finding_id, disposition, basis and revised_anchor for resolved/partial findings. Dispositions are resolved/partial/unresolved/not_assessable/withdrawn. A letter's promise alone is not revised evidence.
+
+Collections have a limit of 2,000 items each. Opaque IDs use one to four capital letters, an optional hyphen and one to six digits, e.g. F01 or F-001. Keep names and quotations in the private content fields, not IDs. Duplicate JSON keys and nonfinite numeric literals are rejected.
+
+## Interpretation and exits
+
+- Exit 0, RECORD_CONSISTENT: the declared record meets these structural checks.
+- Exit 1, NEEDS_RECONCILIATION: invalid/missing fields, broken links, unresolved major/positive-decision conflict, stale revision state or roadmap contradiction needs human/assistant review.
+- Exit 2, INVALID_INPUT: the file could not be read as bounded strict UTF-8 JSON.
+
+The checker neither changes the record nor chooses another recommendation. It cannot certify scientific merit, source support, location accuracy, confidentiality permission or completeness. It does not evaluate rating numbers or average them. A semantic self-audit against the actual materials is still required. Resolve a flagged contradiction through the evidence; never alter a scientific judgment just to obtain exit 0.

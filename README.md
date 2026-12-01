@@ -49,6 +49,11 @@
 | [خوشنویسی و تذهیب ایرانی](./prompts/image-generation/persian-calligraphy/PROMPT.md) | تولید تصویر | تبدیل بیت یا مصراع فارسی به اثر خوشنویسی و تذهیب ایرانی |
 | [Sculpted Storybook](./prompts/image-generation/sculpted-storybook/PROMPT.md) | تولید تصویر | پرامپت انگلیسی با ورودی‌های دوزبانه برای تبدیل عکس یا متن به تصویرسازی سه‌بعدی فانتزی و چندوجهی، بدون متن و پوستر |
 
+
+## Scientific peer review
+
+[Scientific Peer Review Expert (SPRE)](./skills/scientific-peer-review-expert/README.md) یک اسکیل داوری مقالهٔ علمی با گزارش فارسی و انگلیسی است: مقایسهٔ نزدیک‌ترین پژوهش‌ها، ممیزی روش و آمار، وارسی شواهد مخالف، جدول داوری، نقشهٔ اصلاح و راستی‌آزمایی نسخهٔ اصلاح‌شده. راهنمای Custom GPT و ابزار کنترل محلی رکورد نیز دارد.
+
 ## MCPهای موجود
 
 | عنوان | امکانات | راهنما |

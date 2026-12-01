@@ -25,6 +25,8 @@ For contribution claims, link the report matrix to these claim IDs and the verif
 
 State: open, resolved, merged (name surviving ID), withdrawn (reason), or not assessable. Preserve changes rather than silently converting a question into a fact. A consequential critique without evidence is removed or converted to a clearly bounded clarification/limitation.
 
+Before synthesis, add a short adjudication for each proposed major finding: strongest alternative reading or counterevidence, what was inspected, retained/narrowed/withdrawn/unresolved, and reason. A withdrawn mistaken criticism stays visible in the history and leaves the decision basis.
+
 ## Verification and numerical work
 
 | V ID | Claim/R ID | Purpose | Actual query/check and service/tool | Date | Opened source / inspected material | Evidence and outcome | Limits |
@@ -38,7 +40,9 @@ Record stage completion/N/A, root issue merges, contradictions resolved, decisiv
 
 ## Revision reassessment
 
-| Prior finding ID | Author response claim | Revised evidence/anchor | Resolved/partial/unresolved/not assessable | Remaining necessary action |
+| Prior finding ID | Author response claim | Revised evidence/anchor | Resolved/partial/unresolved/not assessable/withdrawn | Remaining necessary action |
 |---|---|---|---|---|
 
 Store only what the permitted task requires. This register does not authorize permanent storage or external distribution.
+
+For an optional machine-checkable sidecar use [review-record format](../references/review-record-format.md). Keep the original/revised version identities and any changed assessment criteria in the checkpoint. Resolve by the manuscript evidence, not by whether the response letter says the work was done.

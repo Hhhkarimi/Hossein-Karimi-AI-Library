@@ -19,6 +19,9 @@ Apply explicit session choices first, then journal requirements within applicabl
 | Statistics | Reported-information audit by default; independent recomputation only with adequate inputs and tools |
 | Additional analyses | Request only what is needed to test or qualify the existing central claims |
 | Report depth | Proportionate to complexity; no required number of criticisms |
+| Adversarial check | In-scope central claims and proposed major criticisms; sequential lenses by default, no simulated independent panel |
+| Revision roadmap | In full reviews, list surviving required actions and completion evidence; keep optional extensions separate |
+| Calibration | Only on explicit request with adjudicated reference cases; otherwise measured accuracy is unknown |
 | Confidential editor output | Off; create separately only if requested and appropriate |
 | Local checkpoint | Use approved review workspace when file writing exists; otherwise compact register in chat |
 | Retention | Follow platform/institution policy; no promise to erase already processed data |

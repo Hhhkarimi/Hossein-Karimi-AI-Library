@@ -23,6 +23,11 @@ REQUIRED = [
     "deployment/chatgpt-instructions.md", "deployment/custom-gpt-instructions.md",
     "deployment/setup-guide.md", "scripts/build_knowledge.py",
     "scripts/validate_package.py", "tests/test_package_tools.py",
+    "scripts/check_review_record.py", "tests/test_review_record.py",
+    "templates/review-record.example.json", "templates/revision-roadmap.md",
+    "references/adversarial-checks.md", "references/review-record-format.md",
+    "references/upstream-inspirations.md", "workflows/revision-reassessment.md",
+    "workflows/review-calibration.md",
 ]
 
 

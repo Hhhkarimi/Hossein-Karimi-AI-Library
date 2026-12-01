@@ -47,7 +47,7 @@ Identify relevant reporting requirements, approvals/disclosures and cautiously w
 
 ## J. Overall Recommendation / پیشنهاد نهایی
 
-State a single supported recommendation and concise evidence/remediability rationale, or “Recommendation withheld” with the essential reason. This is advisory to a qualified human reviewer and editor. If the journal requires the recommendation only in its confidential form, place it there and note the separate field in the internal handoff.
+State a single supported recommendation and concise evidence/remediability rationale, or “Recommendation withheld” with the essential reason. Add a concise [revision roadmap](revision-roadmap.md) linking required actions to finding IDs and completion evidence; list optional extensions separately. For a strong paper, an empty required-action list is valid. This is advisory to a qualified human reviewer and editor. If the journal requires the recommendation only in its confidential form, place it there and note the separate field in the internal handoff.
 
 ## K. Review Limitations / محدودیت‌های داوری
 

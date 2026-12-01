@@ -14,10 +14,12 @@ Use a single evidence register across stages. Each stage yields a short summary,
 | 8. References | Verify prioritized sources under reference-verification; track existence, metadata, support and status separately | Checked denominator and per-dimension evidence recorded; unchecked sources labeled |
 | 9. Ethics/integrity | Apply publication-ethics and relevant disciplinary requirements | Relevant approvals/disclosures and cautious indicators assessed within permitted scope |
 | 10. Presentation | Assess title/abstract fidelity, organization, terminology, figures/tables and journal form | Scientific and presentation issues separated; language bias and gratuitous copyediting removed |
-| 11. Synthesis | Merge duplicates, resolve contradictions, check severity/status/remediability and counterevidence | Every retained substantive criticism has a defensible evidence record; root issues counted once |
+| 11. Synthesis | Apply [adversarial checks](../references/adversarial-checks.md), merge root issues, adjudicate contrary evidence and build the revision roadmap | Every proposed major finding has a recorded disposition and a proportionate remedy; withdrawn objections do not drive decisions |
 | 12. QA | Apply final-quality-control and decision-engine, then render the report with applicable criterion ratings | QA passes or report is narrowed/withheld with an explicit reason |
 
 ## Long manuscripts and interruptions
+
+Make the first profile descriptive: state what the work claims and what would test it before forming a recommendation. Review lenses are tasks of the same assistant unless actual separate execution was authorized and occurred. Stages do not create an expert panel or independent corroboration.
 
 Inventory sections, appendices, references, figures and tables before chunking. Process logical units; do not assign a fixed token limit that assumes model capabilities. Keep stable source IDs and versions. Checkpoint: profile, permissions, examined/unexamined units, claims, findings, verification records, calculations, open questions and next unread unit. Resume from this checkpoint; verify that manuscript version matches before reusing anchors. Never mark a file reviewed solely because it was uploaded or successfully parsed.
 

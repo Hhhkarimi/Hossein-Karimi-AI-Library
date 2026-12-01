@@ -84,6 +84,8 @@ Discovery source: [EQUATOR Library](https://www.equator-network.org/Library/) fo
 
 Apply intake preflight before content inspection. Respect actual journal, institution, consent and platform constraints. The skill cannot certify encryption, training exclusion, retention or deletion from an instruction file. Anonymization alone may not protect unpublished ideas or override policy. Never recommend changing a few names to bypass a prohibition.
 
+A local parser or checker does not make the surrounding hosted assistant session local: reading manuscript content into that session must itself fit the authorization. Record the permitted processing destinations, including any separately authorized provider. Reuse an adequate existing authorization; revisit only a changed scope or exposure. Retain or remove task copies under the controlling policy and report only actions actually performed; no claim to erase platform history follows from deleting a local file.
+
 For health-publishing contexts, ICMJE's AI guidance emphasizes confidentiality, transparency and human accountability; journal-specific policy may be stricter. For broad peer-review ethics consult COPE and relevant disciplinary guidance. Do not impose ICMJE as a universal humanities rule. Verify current policy for the actual review when possible; use confirmed supplied policy when online access is unavailable and disclose that source.
 
 ## Ethics and conflicts
@@ -158,3 +160,5 @@ Prepared 2026-10-20. These are sources actually retrieved or attempted during pa
 | [Rethlefsen et al. — PRISMA-S](https://doi.org/10.1186/s13643-020-01542-z) | Search-source and platform identification, coverage limits, and reporting the date of each search | Publisher full text inspected 2026-11-17, items 1 and 13. These principles inform the scoped search log. Apply the full PRISMA-S guideline only when warranted by the research design. |
 
 Maintain a separate source log for every manuscript review. This file is not evidence that its references or novelty were verified. No endorsements, certification or affiliation with these organizations is implied.
+
+The 2026-11-30 SPRE 2.1.0 comparison of the two user-supplied skill repositories, pinned snapshots, licensing observations and implementation boundaries is recorded in [upstream inspirations](upstream-inspirations.md). Those are design references, not verification of any reviewed manuscript.

@@ -1,0 +1,42 @@
+{
+  "schema_version": "spre-review-record/1",
+  "scope": "full",
+  "recommendation": "Major Revision",
+  "recommendation_basis": ["F-001"],
+  "findings": [
+    {
+      "id": "F-001",
+      "severity": "Major",
+      "evidence_status": "A",
+      "state": "open",
+      "anchor": "Synthetic draft v1, Methods Validation",
+      "observation": "Records from the same participant may enter training and test partitions.",
+      "evidence": "The stated split is by visit, while the central claim concerns unseen participants.",
+      "rationale": "The evaluation unit must match the new-participant target.",
+      "consequence": "The reported metric does not establish that target performance.",
+      "action": "Evaluate participant-disjoint partitions or narrow the claim to the evaluated setting.",
+      "adjudication": {
+        "outcome": "retained",
+        "reason": "Training-only normalization does not remove participant overlap across partitions. Bias magnitude remains unmeasured."
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "C-001",
+      "anchor": "Synthetic draft v1, Conclusion",
+      "support": "unsupported",
+      "evidence_anchors": ["Synthetic draft v1, Methods Validation"],
+      "finding_ids": ["F-001"]
+    }
+  ],
+  "roadmap": [
+    {
+      "finding_id": "F-001",
+      "required": true,
+      "completion_evidence": "Participant-disjoint evaluation with a matching claim, or a defensible explicit limitation of the target claim.",
+      "depends_on": []
+    }
+  ],
+  "revisions": []
+}

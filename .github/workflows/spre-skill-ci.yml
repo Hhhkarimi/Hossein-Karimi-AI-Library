@@ -1,0 +1,39 @@
+name: SPRE skill checks
+
+on:
+  push:
+    paths:
+      - 'skills/scientific-peer-review-expert/**'
+      - '.github/workflows/spre-skill-ci.yml'
+  pull_request:
+    paths:
+      - 'skills/scientific-peer-review-expert/**'
+      - '.github/workflows/spre-skill-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package-and-records:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        python-version: ['3.11', '3.13']
+    defaults:
+      run:
+        working-directory: skills/scientific-peer-review-expert
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Validate package and generated Knowledge freshness
+        run: python -B scripts/validate_package.py
+      - name: Exercise package and review-record checks
+        run: python -B -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Check synthetic record
+        run: python -B scripts/check_review_record.py templates/review-record.example.json

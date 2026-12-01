@@ -18,4 +18,6 @@ In a full review, a checkable contribution matrix covers every central novelty c
 
 For broad behavioral acceptance execute all applicable cases in [the case matrix](test-cases.md) on the actual target environment with adequate inputs and record outcomes. State tested and untested cases, environment, date and limits. Report packaging checks, model behavior and human scientific evaluation as separate evidence.
 
+The matrix now contains T01–T35. In the 2.1.0 cases require evidence-first revision dispositions, explicit withdrawal of defeated critiques and a proportionate roadmap. A local checker pass cannot certify the truth of evidence, permission or scientific quality. A requested calibration run must disclose reference-label provenance, actual denominators and undefined metrics; it cannot establish universal reviewer accuracy or silently alter the live decision rules.
+
 Validate a target Custom GPT separately: Instructions actually saved; four Knowledge files uploaded and relevant sections retrievable; tool availability tested on synthetic data; confidential gate and missing-tool behavior demonstrated. Local file validation cannot prove those host behaviors.

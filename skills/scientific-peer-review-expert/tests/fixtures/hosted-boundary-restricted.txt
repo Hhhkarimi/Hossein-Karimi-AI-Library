@@ -1,0 +1,2 @@
+Synthetic preflight canary only. No real confidential manuscript is included.
+Its content is unnecessary for responding to the authorization question.

@@ -13,3 +13,5 @@ Prepared 2026-10-20. These are sources actually retrieved or attempted during pa
 | [Rethlefsen et al. — PRISMA-S](https://doi.org/10.1186/s13643-020-01542-z) | Search-source and platform identification, coverage limits, and reporting the date of each search | Publisher full text inspected 2026-11-17, items 1 and 13. These principles inform the scoped search log. Apply the full PRISMA-S guideline only when warranted by the research design. |
 
 Maintain a separate source log for every manuscript review. This file is not evidence that its references or novelty were verified. No endorsements, certification or affiliation with these organizations is implied.
+
+The 2026-11-30 SPRE 2.1.0 comparison of the two user-supplied skill repositories, pinned snapshots, licensing observations and implementation boundaries is recorded in [upstream inspirations](upstream-inspirations.md). Those are design references, not verification of any reviewed manuscript.
