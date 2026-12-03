@@ -1,0 +1,41 @@
+name: Shopino photo verification
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/shopino-photo-check.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.run_attempt == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: mcp/shopino-mcp/shopino
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - name: Inspect public offer formats
+        run: |
+          python - <<'PY'
+          import urllib.request as u
+          from bs4 import BeautifulSoup
+          for url in ["https://shopino.app/","https://shopino.app/product/2668911","https://api-go.shopino.app/api/v1/app/product-sliders/"]:
+              try:
+                  req=u.Request(url,headers={"User-Agent":"ShopinoReader/1.0"})
+                  with u.urlopen(req,timeout=12) as res:
+                      data=res.read(4500000)
+                      print("PAGE",url,res.status,res.headers.get_content_type(),len(data))
+                  doc=BeautifulSoup(data,"html.parser")
+                  print("TITLE",str(doc.title)[:200], "CARDS",len(doc.select('a[href*="/product/"]')))
+                  for el in doc.select("script[type*=json]")[:6]:
+                      print("DATA", el.get("id"),str(el.string)[:1400])
+                  for el in doc.select('a[href*="/product/"],meta[property="og:image"],h1')[:2]:
+                      print("ELEMENT",str(el)[:3000])
+              except Exception as exc:
+                  print(type(exc).__name__,str(exc)[:180])
+          PY
