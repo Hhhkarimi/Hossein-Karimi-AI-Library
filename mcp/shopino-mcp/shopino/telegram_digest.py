@@ -122,6 +122,10 @@ def publish(method, payload, token):
         fields["media"] = json.dumps(media, ensure_ascii=False)
     else:
         raise ValueError("Unsupported Telegram photo method.")
+    return upload_photos(method, fields, files, token)
+
+
+def upload_photos(method, fields, files, token):
     try:
         response = requests.post(f"https://api.telegram.org/bot{token}/{method}",
                                  data=fields, files=files, timeout=(10, 60), allow_redirects=False)
