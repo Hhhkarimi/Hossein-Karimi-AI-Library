@@ -3,6 +3,12 @@ on:
   schedule:
     - cron: '0 20 * * *'
       timezone: Asia/Tehran
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/shopino-telegram.yml'
+      - 'mcp/shopino-mcp/shopino/**'
+      - 'mcp/shopino-mcp/daily/offers.json'
   workflow_dispatch:
 
 permissions:
@@ -24,10 +30,22 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Install pinned RTK
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSLo rtk.tgz --retry 2 https://github.com/rtk-ai/rtk/releases/download/v1.3.0/rtk-x86_64-unknown-linux-musl.tar.gz
+          echo "cdef84131115926a1a9c42aa4ec24cdadfac430d757f90424d3c07876aa83163  rtk.tgz" | sha256sum -c -
+          mkdir -p rtk-bin
+          tar -xzf rtk.tgz -C rtk-bin
+          binary="$(find rtk-bin -type f -name rtk -print -quit)"
+          test -x "$binary"
+          echo "$(dirname "$(realpath "$binary")")" >> "$GITHUB_PATH"
+          "$binary" --version
       - run: python -m pip install -r shopino/requirements.txt
-      - run: python -m unittest discover -s shopino
+      - run: rtk err python -m unittest discover -s shopino -v
+      - run: rtk gain
       - name: Preview without sending
-        if: github.event_name == 'workflow_dispatch'
+        if: github.event_name != 'schedule'
         run: python shopino/telegram_digest.py
       - name: Publish scheduled digest
         if: github.event_name == 'schedule' && github.run_attempt == '1'
