@@ -1,0 +1,9 @@
+{
+  "servers": {
+    "shopino": {
+      "type": "stdio",
+      "command": "py",
+      "args": ["-3", "-X", "utf8", "${workspaceFolder}/shopino/server.py"]
+    }
+  }
+}
