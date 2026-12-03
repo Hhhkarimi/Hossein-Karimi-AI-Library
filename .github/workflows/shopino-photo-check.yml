@@ -19,23 +19,30 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -r requirements.txt
-      - name: Inspect public offer formats
+      - run: python -m unittest discover
+      - name: Publish one checked offer and verify the Telegram receipt
+        env:
+          SHOPINO_TELEGRAM_BOT_TOKEN: ${{ secrets.SHOPINO_TELEGRAM_BOT_TOKEN }}
         run: |
           python - <<'PY'
-          import urllib.request as u
-          from bs4 import BeautifulSoup
-          for url in ["https://shopino.app/","https://shopino.app/product/2668911","https://api-go.shopino.app/api/v1/app/product-sliders/"]:
-              try:
-                  req=u.Request(url,headers={"User-Agent":"ShopinoReader/1.0"})
-                  with u.urlopen(req,timeout=12) as res:
-                      data=res.read(4500000)
-                      print("PAGE",url,res.status,res.headers.get_content_type(),len(data))
-                  doc=BeautifulSoup(data,"html.parser")
-                  print("TITLE",str(doc.title)[:200], "CARDS",len(doc.select('a[href*="/product/"]')))
-                  for el in doc.select("script[type*=json]")[:6]:
-                      print("DATA", el.get("id"),str(el.string)[:1400])
-                  for el in doc.select('a[href*="/product/"],meta[property="og:image"],h1')[:2]:
-                      print("ELEMENT",str(el)[:3000])
-              except Exception as exc:
-                  print(type(exc).__name__,str(exc)[:180])
+          import os
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+          from telegram_digest import advertised, fa, money, publish, telegram_post
+          channel = "@ShopinoOff"
+          url = "https://shopino.app/product/2668911"
+          sale = advertised({"price": 8600000, "discounted_price": 1720000})
+          item = dict(title="عینک آفتابی اسپریت Spirit 81157", shop="لوناتو", url=url, flash_sale=True,
+                      advertised_discount=sale, photo="https://cdn.shopino.app/media/products/w420/80fd4340d21f7e009dfb11c27dc44305.webp")
+          day = datetime.now(ZoneInfo("Asia/Tehran")).date().isoformat()
+          method, payload = telegram_post([item], day, channel)
+          payload["caption"] += "\nبرای موجودی رنگ دلخواه، صفحهٔ محصول را بررسی کنید."
+          message = publish(method, payload, os.environ["SHOPINO_TELEGRAM_BOT_TOKEN"])
+          caption = message["caption"]
+          assert message["chat"]["username"].lower() == channel[1:].lower()
+          assert any(p.get("file_id") and p["width"] > 0 and p["height"] > 0 for p in message["photo"])
+          assert all(money(sale[k]) in caption for k in ("reference_toman", "offer_toman", "saving_toman"))
+          assert fa("80") + "٪" in caption
+          assert any(e.get("type") == "text_link" and e.get("url") == url for e in message.get("caption_entities", []))
+          print("CONFIRMED https://t.me/ShopinoOff/" + str(message["message_id"]), "photo, prices, discount and product link", flush=True)
           PY

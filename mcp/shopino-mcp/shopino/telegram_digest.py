@@ -99,6 +99,7 @@ def publish(method, payload, token):
         raise RuntimeError("Telegram delivery unconfirmed. Check the channel before resending.") from None
     if not reply.get("ok"):
         raise RuntimeError("Telegram did not confirm delivery.")
+    return reply["result"]
 
 
 def main():
