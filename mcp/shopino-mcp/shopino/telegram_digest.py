@@ -13,6 +13,7 @@ from zoneinfo import ZoneInfo
 import requests
 from PIL import Image, ImageOps
 
+from daily_feed import FEED, read_batch, trusted_photo
 from server import API, PublicDataError, advertised, deals, fetch
 
 
@@ -90,7 +91,7 @@ class NoRedirect(HTTPRedirectHandler):
 
 
 def download_photo(url):
-    if not product_photo({"medias": [{"url": url}]}):
+    if not trusted_photo(url):
         raise RuntimeError("Unexpected product image URL.")
     try:
         with build_opener(NoRedirect()).open(url, timeout=20) as response:
@@ -106,23 +107,6 @@ def download_photo(url):
             return output.getvalue()
     except (OSError, ValueError, Image.DecompressionBombError) as exc:
         raise RuntimeError(f"Cannot prepare product photo ({type(exc).__name__}).") from None
-
-
-def publish(method, payload, token):
-    fields = dict(payload)
-    files = {}
-    if method == "sendPhoto":
-        files["photo"] = ("product.jpg", download_photo(fields.pop("photo")), "image/jpeg")
-    elif method == "sendMediaGroup":
-        media = [dict(item) for item in fields["media"]]
-        for index, item in enumerate(media):
-            key = f"photo{index}"
-            files[key] = (key + ".jpg", download_photo(item["media"]), "image/jpeg")
-            item["media"] = "attach://" + key
-        fields["media"] = json.dumps(media, ensure_ascii=False)
-    else:
-        raise ValueError("Unsupported Telegram photo method.")
-    return upload_photos(method, fields, files, token)
 
 
 def upload_photos(method, fields, files, token):
@@ -146,18 +130,62 @@ def main():
     channel = os.environ.get("SHOPINO_TELEGRAM_CHAT_ID", "").strip()
     if args.publish and not (token and channel):
         raise RuntimeError("Configure SHOPINO_TELEGRAM_BOT_TOKEN and SHOPINO_TELEGRAM_CHAT_ID.")
-    items = shortlist()
+    try:
+        items = shortlist()
+        print("Offer source: Shopino API.")
+    except PublicDataError as exc:
+        print(f"Shopino API unavailable: {exc}")
+        if not FEED.exists():
+            raise RuntimeError("The daily collector has not supplied an offer batch.") from None
+        try:
+            items = read_batch()
+        except (ValueError, KeyError, TypeError) as err:
+            raise RuntimeError(f"Unusable daily evidence: {err}") from None
+        print("Offer source: time-checked public Shopino pages.")
     if not items:
-        print("No matching in-stock offers with current prices and product photos.")
+        print("No matching offers.")
         return
+    ready, photos = [], []
+    for item in items:
+        try:
+            photo = download_photo(item["photo"])
+        except RuntimeError as err:
+            print(f"Skipping unavailable photo for product {item['id']}: {err}")
+            continue
+        ready.append(item)
+        photos.append(photo)
+    if not ready:
+        raise RuntimeError("No verified product photo was downloadable.")
     day = datetime.now(ZoneInfo("Asia/Tehran")).date().isoformat()
-    method, payload = telegram_post(items, day, channel)
+    method, payload = telegram_post(ready, day, channel)
+    print(f"Preview verified {len(ready)} offer(s) including JPEGs: " + ", ".join(i["id"] for i in ready))
     if args.publish:
-        publish(method, payload, token)
-        print(f"Telegram confirmed delivery for {len(items)} offers.")
-    else:
-        payload["chat_id"] = "(preview)"
-        print(json.dumps(payload, ensure_ascii=False, indent=2))
+        fields = dict(payload)
+        files = {}
+        if method == "sendPhoto":
+            fields.pop("photo")
+            files["photo"] = ("product.jpg", photos[0], "image/jpeg")
+        else:
+            media = [dict(entry) for entry in fields["media"]]
+            for i, entry in enumerate(media):
+                key = f"photo{i}"
+                files[key] = (key + ".jpg", photos[i], "image/jpeg")
+                entry["media"] = "attach://" + key
+            fields["media"] = json.dumps(media, ensure_ascii=False)
+        receipt = upload_photos(method, fields, files, token)
+        messages = receipt if isinstance(receipt, list) else [receipt]
+        if len(messages) != len(ready):
+            raise RuntimeError("Incomplete Telegram receipt; inspect channel before any retry.")
+        for msg, item in zip(messages, ready):
+            links = {e.get("url") for e in msg.get("caption_entities", [])}
+            sale = item["advertised_discount"]
+            if (not msg.get("photo") or item["url"] not in links
+                    or any(money(sale[k]) not in msg.get("caption", "") for k in
+                           ("offer_toman", "reference_toman", "saving_toman"))
+                    or msg["chat"].get("username", "").casefold() != channel.lstrip("@").casefold()):
+                raise RuntimeError("Unexpected Telegram receipt; inspect channel before any retry.")
+            print(f"Receipt https://t.me/{msg['chat']['username']}/{msg['message_id']}")
+
 
 
 if __name__ == "__main__":
