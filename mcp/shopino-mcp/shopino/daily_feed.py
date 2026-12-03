@@ -10,7 +10,7 @@ from discounts import advertised
 
 # Published product imagery on Shopino, seller and manufacturer CDNs.
 PHOTO_HOSTS = ("shopino.app", "dkstatics-public.digikala.com", "img.ltwebstatic.com",
-               "janebi.com", "lunato.shop", "media-amazon.com", "images.asos-media.com",
+               "janebi.com", "janebistar.com", "lunato.shop", "media-amazon.com", "images.asos-media.com",
                "static.nike.com", "assets.adidas.com", "casio.com", "sheglam.com")
 FEED = Path(__file__).resolve().parents[1] / "daily" / "offers.json"
 
