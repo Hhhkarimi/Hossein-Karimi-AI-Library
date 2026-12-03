@@ -49,16 +49,25 @@ jobs:
                   except ValueError:
                       why = "Unknown error"
                   sys.exit(f"Telegram {method} HTTP {exc.code}: {str(why).replace(token, '[redacted]')[:200]}")
-              except (OSError, URLError, ValueError):
-                  sys.exit(f"Telegram {method} response unavailable; do not retry an uncertain send.")
+              except (OSError, URLError, ValueError) as exc:
+                  sys.exit(f"Telegram {method} response unavailable ({type(getattr(exc, 'reason', exc)).__name__}); no confirmation.")
               if not response.get("ok"):
                   sys.exit("Telegram did not confirm " + method)
               return response["result"]
-          me = api("getMe", {})
+          import time
+          def lookup(method, data):
+              for attempt in range(3):
+                  try:
+                      return api(method, data)
+                  except SystemExit as exc:
+                      if attempt == 2 or "response unavailable" not in str(exc):
+                          raise
+                      time.sleep(2**attempt)
+          me = lookup("getMe", {})
           if me["username"].casefold() != "ShapinoOffBot".casefold():
               sys.exit("Token belongs to a different bot than @ShapinoOffBot")
           print("Authenticated @ShapinoOffBot", flush=True)
-          membership = api("getChatMember", {"chat_id":channel, "user_id":me["id"]})
+          membership = lookup("getChatMember", {"chat_id":channel, "user_id":me["id"]})
           if not (membership["status"] == "creator" or membership.get("can_post_messages")):
               sys.exit("Bot lacks permission to post in @ShoppinoOff")
           try:
