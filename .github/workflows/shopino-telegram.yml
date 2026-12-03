@@ -33,5 +33,5 @@ jobs:
         if: github.event_name == 'schedule' && github.run_attempt == '1'
         env:
           SHOPINO_TELEGRAM_BOT_TOKEN: ${{ secrets.SHOPINO_TELEGRAM_BOT_TOKEN }}
-          SHOPINO_TELEGRAM_CHAT_ID: ${{ secrets.SHOPINO_TELEGRAM_CHAT_ID }}
+          SHOPINO_TELEGRAM_CHAT_ID: '@ShoppinoOff'
         run: python shopino/telegram_digest.py --publish
