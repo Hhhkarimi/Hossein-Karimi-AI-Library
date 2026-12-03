@@ -20,7 +20,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r requirements.txt
       - run: python -m unittest discover
-      - name: Publish one checked offer and verify the Telegram receipt
+      - name: Upload one checked JPEG offer and verify the Telegram receipt
         env:
           SHOPINO_TELEGRAM_BOT_TOKEN: ${{ secrets.SHOPINO_TELEGRAM_BOT_TOKEN }}
         run: |

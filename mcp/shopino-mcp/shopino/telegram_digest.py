@@ -1,14 +1,17 @@
 """Publish a single Persian daily digest of current Shopino offers."""
 import argparse
 import html
+import io
 import json
 import os
 import sys
 from datetime import datetime
-from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
-from urllib.request import HTTPRedirectHandler, Request, build_opener
+from urllib.request import HTTPRedirectHandler, build_opener
 from zoneinfo import ZoneInfo
+
+import requests
+from PIL import Image, ImageOps
 
 from server import API, PublicDataError, advertised, deals, fetch
 
@@ -86,19 +89,48 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
-def publish(method, payload, token):
-    body = json.dumps(payload).encode()
-    request = Request(f"https://api.telegram.org/bot{token}/{method}", data=body,
-                      headers={"Content-Type": "application/json"})
+def download_photo(url):
+    if not product_photo({"medias": [{"url": url}]}):
+        raise RuntimeError("Unexpected product image URL.")
     try:
-        with build_opener(NoRedirect()).open(request, timeout=60) as response:
-            reply = json.load(response)
-    except HTTPError as exc:
-        raise RuntimeError(f"Telegram HTTP {exc.code}. Check bot, channel access and photo URLs.") from None
-    except (OSError, URLError, ValueError):
+        with build_opener(NoRedirect()).open(url, timeout=20) as response:
+            raw = response.read(8_000_001)
+        if len(raw) > 8_000_000:
+            raise ValueError("image too large")
+        with Image.open(io.BytesIO(raw)) as image:
+            if image.width * image.height > 25_000_000:
+                raise ValueError("image dimensions exceed limit")
+            image.thumbnail((1600, 1600))
+            output = io.BytesIO()
+            ImageOps.exif_transpose(image).convert("RGB").save(output, "JPEG", quality=90)
+            return output.getvalue()
+    except (OSError, ValueError, Image.DecompressionBombError) as exc:
+        raise RuntimeError(f"Cannot prepare product photo ({type(exc).__name__}).") from None
+
+
+def publish(method, payload, token):
+    fields = dict(payload)
+    files = {}
+    if method == "sendPhoto":
+        files["photo"] = ("product.jpg", download_photo(fields.pop("photo")), "image/jpeg")
+    elif method == "sendMediaGroup":
+        media = [dict(item) for item in fields["media"]]
+        for index, item in enumerate(media):
+            key = f"photo{index}"
+            files[key] = (key + ".jpg", download_photo(item["media"]), "image/jpeg")
+            item["media"] = "attach://" + key
+        fields["media"] = json.dumps(media, ensure_ascii=False)
+    else:
+        raise ValueError("Unsupported Telegram photo method.")
+    try:
+        response = requests.post(f"https://api.telegram.org/bot{token}/{method}",
+                                 data=fields, files=files, timeout=(10, 60), allow_redirects=False)
+        reply = response.json()
+    except (requests.RequestException, ValueError):
         raise RuntimeError("Telegram delivery unconfirmed. Check the channel before resending.") from None
-    if not reply.get("ok"):
-        raise RuntimeError("Telegram did not confirm delivery.")
+    if not response.ok or not reply.get("ok"):
+        detail = str(reply.get("description", "unconfirmed")).replace(token, "[redacted]")[:180]
+        raise RuntimeError(f"Telegram HTTP {response.status_code}: {detail}")
     return reply["result"]
 
 
