@@ -1,0 +1,87 @@
+name: Shopino one-time delivery test
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/shopino-delivery-test.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    if: github.run_attempt == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: mcp/shopino-mcp
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r shopino/requirements.txt
+      - name: Send exactly one test post
+        env:
+          SHOPINO_TELEGRAM_BOT_TOKEN: ${{ secrets.SHOPINO_TELEGRAM_BOT_TOKEN }}
+        run: |
+          cd shopino
+          python - <<'PY'
+          import json, os, sys
+          from datetime import datetime
+          from urllib.request import build_opener, Request
+          from urllib.error import HTTPError, URLError
+          from zoneinfo import ZoneInfo
+          from telegram_digest import shortlist, telegram_post, NoRedirect
+          from server import PublicDataError
+          channel = "@ShopinoOff"
+          token = os.environ.get("SHOPINO_TELEGRAM_BOT_TOKEN", "").strip()
+          if not token:
+              sys.exit("Missing repository secret SHOPINO_TELEGRAM_BOT_TOKEN")
+          def api(method, payload):
+              req = Request("https://api.telegram.org/bot" + token + "/" + method,
+                            data=json.dumps(payload).encode(),
+                            headers={"Content-Type": "application/json"})
+              try:
+                  with build_opener(NoRedirect()).open(req, timeout=60) as res:
+                      response = json.load(res)
+              except HTTPError as exc:
+                  try:
+                      why = json.load(exc).get("description", "Unknown error")
+                  except ValueError:
+                      why = "Unknown error"
+                  sys.exit(f"Telegram {method} HTTP {exc.code}: {str(why).replace(token, '[redacted]')[:200]}")
+              except (OSError, URLError, ValueError) as exc:
+                  sys.exit(f"Telegram {method} response unavailable ({type(getattr(exc, 'reason', exc)).__name__}); no confirmation.")
+              if not response.get("ok"):
+                  sys.exit("Telegram did not confirm " + method)
+              return response["result"]
+          import time
+          def lookup(method, data):
+              for attempt in range(3):
+                  try:
+                      return api(method, data)
+                  except SystemExit as exc:
+                      if attempt == 2 or "response unavailable" not in str(exc):
+                          raise
+                      time.sleep(2**attempt)
+          me = lookup("getMe", {})
+          if me["username"].casefold() != "ShapinoOffBot".casefold():
+              sys.exit("Token belongs to a different bot than @ShapinoOffBot")
+          print("Authenticated @ShapinoOffBot", flush=True)
+          membership = lookup("getChatMember", {"chat_id":channel, "user_id":me["id"]})
+          if not (membership["status"] == "creator" or membership.get("can_post_messages")):
+              sys.exit("Bot lacks permission to post in @ShopinoOff")
+          try:
+              offers = shortlist()
+          except PublicDataError as exc:
+              print("Live Shopino check:", str(exc), flush=True)
+              offers = []
+          if offers:
+              day = datetime.now(ZoneInfo("Asia/Tehran")).date().isoformat()
+              method, payload = telegram_post(offers[:1], day, channel)
+              payload["caption"] = "ارسال آزمایشی\n" + payload["caption"]
+          else:
+              print("No publishable live offer available.", flush=True)
+              method, payload = "sendMessage", {"chat_id":channel, "text":"پیام آزمایشی شاپینو • اتصال ربات به کانال برقرار است."}
+          delivered = api(method, payload)
+          print(f"Confirmed {method}: https://t.me/ShopinoOff/{delivered['message_id']}", flush=True)
+          PY
