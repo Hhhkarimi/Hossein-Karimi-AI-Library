@@ -1,8 +1,6 @@
 name: Shopino daily Telegram deals
+run-name: Shopino digest ${{ inputs.day || 'tests' }} ${{ inputs.publish && 'publish' || 'preview' }}
 on:
-  schedule:
-    - cron: '0 20 * * *'
-      timezone: Asia/Tehran
   push:
     branches: [main]
     paths:
@@ -10,6 +8,17 @@ on:
       - 'mcp/shopino-mcp/shopino/**'
       - 'mcp/shopino-mcp/daily/offers.json'
   workflow_dispatch:
+    inputs:
+      day:
+        description: Tehran date of the prepared offers
+        type: string
+      bundle:
+        description: Prepared offer data and JPEGs from the collector
+        type: string
+      publish:
+        description: Send this prepared digest to Telegram
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -45,11 +54,11 @@ jobs:
       - run: rtk err python -m unittest discover -s shopino -v
       - run: rtk gain
       - name: Preview without sending
-        if: github.event_name != 'schedule'
-        run: python shopino/telegram_digest.py
-      - name: Publish scheduled digest
-        if: github.event_name == 'schedule' && github.run_attempt == '1'
+        if: github.event_name == 'workflow_dispatch' && inputs.bundle != '' && !inputs.publish
+        run: python shopino/telegram_digest.py --workflow-bundle
+      - name: Publish prepared digest
+        if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/main' && github.run_attempt == '1'
         env:
           SHOPINO_TELEGRAM_BOT_TOKEN: ${{ secrets.SHOPINO_TELEGRAM_BOT_TOKEN }}
           SHOPINO_TELEGRAM_CHAT_ID: '@ShopinoOff'
-        run: python shopino/telegram_digest.py --publish
+        run: python shopino/telegram_digest.py --workflow-bundle --publish

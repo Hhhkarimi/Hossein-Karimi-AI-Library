@@ -14,6 +14,7 @@ import requests
 from PIL import Image, ImageOps
 
 from daily_feed import read_batch, trusted_photo
+from digest_bundle import read_workflow_bundle
 from server import API, BASE, PRODUCT_PATH, PublicDataError, advertised, deals, fetch, price
 
 
@@ -118,7 +119,7 @@ def public_shortlist():
     return selected
 
 
-def load_offers():
+def load_offers(allow_saved_batch=True):
     for source, load in (("Shopino API", shortlist), ("live public Shopino pages", public_shortlist)):
         try:
             items = load()
@@ -127,6 +128,8 @@ def load_offers():
         else:
             print(f"Offer source: {source}.")
             return items
+    if not allow_saved_batch:
+        raise RuntimeError("Could not verify fresh Shopino offers.")
     try:
         items = read_batch()
     except (OSError, ValueError, KeyError, TypeError) as exc:
@@ -206,18 +209,7 @@ def upload_photos(method, fields, files, token):
     return reply["result"]
 
 
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--publish", action="store_true")
-    args = parser.parse_args()
-    token = os.environ.get("SHOPINO_TELEGRAM_BOT_TOKEN", "").strip()
-    channel = os.environ.get("SHOPINO_TELEGRAM_CHAT_ID", "").strip()
-    if args.publish and not (token and channel):
-        raise RuntimeError("Configure SHOPINO_TELEGRAM_BOT_TOKEN and SHOPINO_TELEGRAM_CHAT_ID.")
-    items = load_offers()
-    if not items:
-        print("No matching offers.")
-        return
+def prepare_photos(items):
     ready, photos = [], []
     for item in items:
         try:
@@ -227,8 +219,28 @@ def main():
             continue
         ready.append(item)
         photos.append(photo)
-    if not ready:
+    if not ready and items:
         raise RuntimeError("No verified product photo was downloadable.")
+    return ready, photos
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--publish", action="store_true")
+    parser.add_argument("--workflow-bundle", action="store_true")
+    args = parser.parse_args()
+    token = os.environ.get("SHOPINO_TELEGRAM_BOT_TOKEN", "").strip()
+    channel = os.environ.get("SHOPINO_TELEGRAM_CHAT_ID", "").strip()
+    if args.publish and not (token and channel):
+        raise RuntimeError("Configure SHOPINO_TELEGRAM_BOT_TOKEN and SHOPINO_TELEGRAM_CHAT_ID.")
+    if args.workflow_bundle:
+        ready, photos = read_workflow_bundle(os.environ["GITHUB_EVENT_PATH"])
+        print("Offer source: prepared Shopino offers with JPEGs.")
+    else:
+        ready, photos = prepare_photos(load_offers())
+    if not ready:
+        print("No matching offers.")
+        return
     day = datetime.now(ZoneInfo("Asia/Tehran")).date().isoformat()
     method, payload = telegram_post(ready, day, channel)
     print(f"Preview verified {len(ready)} offer(s) including JPEGs: " + ", ".join(i["id"] for i in ready))

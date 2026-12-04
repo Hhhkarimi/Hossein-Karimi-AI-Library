@@ -23,8 +23,11 @@ def trusted_photo(url):
 
 
 def read_batch(path=FEED, now=None):
+    return validate_batch(json.loads(path.read_text(encoding="utf-8")), now)
+
+
+def validate_batch(data, now=None):
     now = now or datetime.now(timezone.utc)
-    data = json.loads(path.read_text(encoding="utf-8"))
     stamp = datetime.fromisoformat(data["checked_at"].replace("Z", "+00:00"))
     tehran = ZoneInfo("Asia/Tehran")
     if (stamp.tzinfo is None or stamp.astimezone(tehran).date() != now.astimezone(tehran).date()
