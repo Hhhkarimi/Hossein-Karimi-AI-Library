@@ -13,8 +13,8 @@ from zoneinfo import ZoneInfo
 import requests
 from PIL import Image, ImageOps
 
-from daily_feed import FEED, read_batch, trusted_photo
-from server import API, PublicDataError, advertised, deals, fetch
+from daily_feed import read_batch, trusted_photo
+from server import API, BASE, PRODUCT_PATH, PublicDataError, advertised, deals, fetch, price
 
 
 def product_photo(row):
@@ -30,25 +30,109 @@ def product_photo(row):
     return None
 
 
+def confirmed_offer(card, row):
+    promo = advertised(row)
+    if str(row.get("id")) != card["id"] or row.get("in_stock") is not True or not promo:
+        return None
+    # The listing and detail must agree on both prices.
+    if promo != card["advertised_discount"] or promo["saving_toman"] * 100 < 30 * promo["reference_toman"]:
+        return None
+    photo = product_photo(row)
+    if photo and row.get("title"):
+        return dict(card, photo=photo, title=row["title"])
+    return None
+
+
 def shortlist():
     feed = deals(min_percent=30, limit=30)
     selected = []
     for card in feed["items"]:
         row, _ = fetch(API + card["id"] + "/", "application/json")
-        promo = advertised(row)
-        if str(row.get("id")) != card["id"] or row.get("in_stock") is not True or not promo:
-            continue
-        if promo["saving_toman"] * 100 < 30 * promo["reference_toman"]:
-            continue
-        # A stale slider can still carry yesterday's price or an expired promotion.
-        if promo != card["advertised_discount"]:
-            continue
-        photo = product_photo(row)
-        if photo and row.get("title"):
-            selected.append(dict(card, photo=photo, title=row["title"]))
+        item = confirmed_offer(card, row)
+        if item:
+            selected.append(item)
         if len(selected) == 5:
             break
     return selected
+
+
+def public_cards(home):
+    cards = {}
+    priced_cards = False
+    for anchor in home.select("a[data-product-card][href]"):
+        path = PRODUCT_PATH.fullmatch(anchor["href"])
+        current = anchor.select_one(".price-info .price")
+        if not path or not current:
+            continue
+        pid = path[1]
+        current_price = price(current.get_text(strip=True) + " تومان")
+        if current_price is None:
+            continue
+        priced_cards = True
+        previous = anchor.select_one(".price-info .discounted-price")
+        if pid in cards or not previous:
+            continue
+        promo = advertised({"price": price(previous.get_text(strip=True) + " تومان"),
+                            "discounted_price": current_price})
+        if promo and promo["saving_toman"] * 100 >= 30 * promo["reference_toman"]:
+            cards[pid] = dict(id=pid, url=BASE + "product/" + pid, advertised_discount=promo)
+    if not priced_cards:
+        raise PublicDataError("No readable product prices on the Shopino home page.")
+    return list(cards.values())[:30]
+
+
+def public_product(url):
+    page, _ = fetch(url, "text/html")
+    script = page.select_one('script#pdp-data[type="application/json"]')
+    try:
+        row = json.loads(script.get_text())["product"] if script else None
+    except (ValueError, KeyError, TypeError):
+        row = None
+    if not isinstance(row, dict):
+        raise PublicDataError("No readable product details on the Shopino product page.")
+    return row
+
+
+def public_shortlist():
+    home, _ = fetch(BASE, "text/html")
+    candidates = public_cards(home)
+    selected = []
+    last_error = None
+    for card in candidates:
+        try:
+            row = public_product(card["url"])
+        except PublicDataError as exc:
+            last_error = exc
+            continue
+        shop = row.get("shop")
+        seller = shop.get("title") if isinstance(shop, dict) else None
+        if not isinstance(seller, str) or not seller.strip():
+            continue
+        item = confirmed_offer(dict(card, shop=seller, flash_sale=row.get("flash_sale") is True), row)
+        if item:
+            selected.append(item)
+        if len(selected) == 5:
+            break
+    if not selected and last_error:
+        raise last_error
+    return selected
+
+
+def load_offers():
+    for source, load in (("Shopino API", shortlist), ("live public Shopino pages", public_shortlist)):
+        try:
+            items = load()
+        except PublicDataError as exc:
+            print(f"{source} unavailable: {exc}", flush=True)
+        else:
+            print(f"Offer source: {source}.")
+            return items
+    try:
+        items = read_batch()
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        raise RuntimeError(f"Unusable daily evidence: {exc}") from None
+    print("Offer source: time-checked public Shopino pages.")
+    return items
 
 
 def fa(value):
@@ -130,18 +214,7 @@ def main():
     channel = os.environ.get("SHOPINO_TELEGRAM_CHAT_ID", "").strip()
     if args.publish and not (token and channel):
         raise RuntimeError("Configure SHOPINO_TELEGRAM_BOT_TOKEN and SHOPINO_TELEGRAM_CHAT_ID.")
-    try:
-        items = shortlist()
-        print("Offer source: Shopino API.")
-    except PublicDataError as exc:
-        print(f"Shopino API unavailable: {exc}")
-        if not FEED.exists():
-            raise RuntimeError("The daily collector has not supplied an offer batch.") from None
-        try:
-            items = read_batch()
-        except (ValueError, KeyError, TypeError) as err:
-            raise RuntimeError(f"Unusable daily evidence: {err}") from None
-        print("Offer source: time-checked public Shopino pages.")
+    items = load_offers()
     if not items:
         print("No matching offers.")
         return
