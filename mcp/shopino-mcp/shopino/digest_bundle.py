@@ -52,7 +52,9 @@ def dispatch_inputs(items, photos, checked_at, publish):
     day = checked_at.astimezone(TEHRAN).date().isoformat()
     for size in IMAGE_SIZES:
         bundle["jpegs"] = [encode_photo(photo, size) for photo in photos]
-        inputs = dict(day=day, publish=publish, bundle=json.dumps(bundle, ensure_ascii=False))
+        # gh workflow run --json decodes inputs as a map of strings.
+        inputs = dict(day=day, publish="true" if publish else "false",
+                      bundle=json.dumps(bundle, ensure_ascii=False))
         if len(json.dumps(inputs, ensure_ascii=False).encode("utf-8")) <= INPUT_LIMIT:
             unpack_bundle(bundle, datetime.now(TEHRAN))
             return inputs

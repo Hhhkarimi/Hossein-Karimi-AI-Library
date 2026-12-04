@@ -21,6 +21,7 @@ class DigestBundleTests(unittest.TestCase):
                      advertised_discount=advertised({"price": 1000000, "discounted_price": 600000}))
         now = datetime.now(TEHRAN)
         inputs = dispatch_inputs([offer], [image.getvalue()], now, publish=False)
+        self.assertEqual(inputs["publish"], "false")
         with tempfile.TemporaryDirectory() as temp_dir:
             event = Path(temp_dir) / "event.json"
             event.write_text(json.dumps({"inputs": inputs}), encoding="utf-8")
