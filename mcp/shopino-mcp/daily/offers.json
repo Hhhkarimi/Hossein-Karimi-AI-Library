@@ -1,15 +1,26 @@
 {
-  "checked_at": "2026-12-03T13:39:31Z",
+  "checked_at": "2026-12-05T19:34:26+03:30",
   "items": [
     {
-      "product_id": "2577162",
-      "title": "کابل دو سر USB-C یوسامز SJ691، یک‌متری، ۶۰ وات",
-      "shop": "جانبی",
-      "reference_toman": 855000,
-      "offer_toman": 499990,
-      "product_url": "https://shopino.app/product/2577162",
-      "photo_url": "https://janebistar.com/wp-content/uploads/2026/06/382-1-1024x1024.webp",
-      "photo_source_url": "https://janebistar.com/product/kabl-sharzh-usb-c-to-usb-c-yvsmz-mdl-us-sj691-ba-tvl-1-mtr-tvan-60-vat/",
+      "product_id": "2668112",
+      "title": "عینک آفتابی ایسپرت SPERET TR6807",
+      "shop": "لوناتو",
+      "reference_toman": 8600000,
+      "offer_toman": 1720000,
+      "product_url": "https://shopino.app/product/2668112",
+      "photo_url": "https://lunato.shop/wp-content/uploads/2025/03/MG_9314-1024x1024.webp",
+      "photo_source_url": "https://lunato.shop/product/lun-290423/%d8%b9%db%8c%d9%86%da%a9-%d8%a2%d9%81%d8%aa%d8%a7%d8%a8%db%8c-%d8%a7%db%8c%d8%b3%d9%be%d8%b1%d8%aa-speret-tr6807/",
+      "flash_sale": true
+    },
+    {
+      "product_id": "2668154",
+      "title": "عینک آفتابی ایسپرت SPERET TR6803",
+      "shop": "لوناتو",
+      "reference_toman": 8600000,
+      "offer_toman": 3440000,
+      "product_url": "https://shopino.app/product/2668154",
+      "photo_url": "https://lunato.shop/wp-content/uploads/2025/03/5875370065719839693.webp",
+      "photo_source_url": "https://lunato.shop/product/lun-291964/%d8%b9%db%8c%d9%86%da%a9-%d8%a2%d9%81%d8%aa%d8%a7%d8%a8%db%8c-%d8%a7%db%8c%d8%b3%d9%be%d8%b1%d8%aa-speret-tr6803/",
       "flash_sale": false
     }
   ]
